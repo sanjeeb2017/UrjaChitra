@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.sqlite3*
+test-results/
+playwright-report/
+*.tsbuildinfo
+ticket/
+customer_details/
+
+# Deployment runtime secrets and exported images
+.env.ec2
+artifacts/
+deploy/backups/
+
+ec2-deployment/.env.ec2
+ec2-deployment/artifacts/
+ec2-deployment/backups/

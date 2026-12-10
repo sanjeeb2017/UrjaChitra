@@ -1,0 +1,11 @@
+# Runtime only; local development requirements remain unchanged.
+# Top-level versions match the tested local application; transitive dependencies are resolved at build time.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-dotenv==1.0.1
+tzdata==2026.2
+httpx==0.28.1
+databricks-sql-connector==4.10.0
+databricks-sdk==0.119.0
+reportlab==4.5.1

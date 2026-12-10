@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+python-dotenv>=1,<2
+tzdata>=2025.1
+pytest>=8,<10
+httpx>=0.28,<1
+databricks-sql-connector>=4,<5
+databricks-sdk>=0.40,<1
+reportlab>=4.2,<5
+pypdf>=5,<7
+# Optional live JDBC: pip install JayDeBeApi JPype1 (requires Java and Databricks JDBC driver)

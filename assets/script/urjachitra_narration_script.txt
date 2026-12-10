@@ -1,0 +1,79 @@
+
+Narrator preference: male (requested)
+
+SCENE 1 — THE PROBLEM (00:00–00:20)
+
+Narration (calm, confident):
+"1,100 smart meters. One reading every 15 minutes, for over 14 months. That's 42.8 million interval readings — electricity's heartbeat. UrjaChitra turns this heartbeat into foresight: expected consumption, bills, and anomalies, before they happen."
+
+Performance notes: deliver slowly at the start. Pause 0.4s after "14 months" and 0.6s before "UrjaChitra".
+
+---
+
+SCENE 2 — DATA INGESTION / BRONZE (00:20–00:50)
+
+Narration (steady, slightly informative):
+"Everything starts in Bronze: raw preservation with full audit columns — which file, which split, when ingested. Train: Aug 2025 to Jul 2026. Validation: Aug–Sep 2026. And a test month whose actuals are deliberately withheld — the model will forecast October 2026 blind."
+
+Performance notes: keep an even tempo. Slight emphasis on the words "Bronze", "raw preservation", and "October 2026 blind".
+
+---
+
+SCENE 3 — SILVER TRANSFORMATION (00:50–01:20)
+
+Narration (clear, precise):
+"Silver enforces one canonical truth: typed and renamed columns, deduplication on natural keys, one row per meter per 15-minute interval, with the withheld test targets flagged — so evaluation stays honest."
+
+Performance notes: moderate pace; a short pause before "with the withheld test targets flagged".
+
+---
+
+SCENE 4 — GOLD BUSINESS LAYER (01:20–01:50)
+
+Narration (confident, business-focused):
+"Gold is where business lives: consumption facts with calendar and peak flags, daily and monthly aggregates, outage timelines, system demand, and demand-response opportunity scores — all built on a peak window discovered from the data itself."
+
+Performance notes: emphasize "peak window" and the phrase "discovered from the data itself".
+
+---
+
+SCENE 5 — FEATURE ENGINEERING (01:50–02:25)
+
+Narration (methodical):
+"The feature store uses strictly causal features: same-slot lags from the past 28 days, rolling statistics computed only on history, yesterday's totals, meter events, outages, calendar and tariff attributes — 21 features, engineered so the model never sees the future it must predict."
+
+Performance notes: steady cadence; insert a clear, brief pause before the final clause "engineered so the model never sees the future it must predict." (pause 0.5s)
+
+---
+
+SCENE 6 — MODEL BUILDING (02:25–02:55)
+
+Narration (slightly energetic):
+"Three candidates compete on a time-ordered backtest. HistGradientBoosting wins: overall error of 27 percent against the baseline's 36 — beating the benchmark by a quarter — with peak and off-peak errors reported per tariff, per time of day."
+
+Performance notes: tighten pacing for metric delivery; brief pauses around metric numbers to let them register.
+
+---
+
+SCENE 7 — THE FORECAST APPROACH (02:55–03:30)
+
+Narration (assured, slightly uplifting):
+"Every forecast is traceable: the model is versioned in Unity Catalog, all 9.2 million validation and test intervals are scored in one distributed pass, and each row carries the exact run that trained its model. A monthly job retrains, re-registers, and re-scores — automatically."
+
+Performance notes: emphasize "traceable", "9.2 million", and "automatically".
+
+---
+
+SCENE 8 — CLOSE (03:30–03:50)
+
+Narration (warm, conclusive):
+"From raw pulses to 15-minute foresight — UrjaChitra. Medallion data, honest features, a winning model, and forecasts a utility can act on."
+
+Performance notes: slow, resonant final line; hold a 1s breath after "UrjaChitra" before the last clause.
+
+---
+
+END
+
+Notes for VO talent: Provide dry WAV 48kHz/24-bit. Record with consistent mic distance. Deliver takes labeled by scene (e.g., "S01_take1"). Include short room tone file (3–5s) for mixing.
+

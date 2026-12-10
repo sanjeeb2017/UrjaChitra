@@ -1,0 +1,48 @@
+import {test,expect} from '@playwright/test';
+test('consumer charts, alert workflow, ticket, and operator triage',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Explore consumer demo'}).click();
+ await expect(page.getByRole('heading',{name:'Hello, Aarav'})).toBeVisible();
+ await expect(page.getByText("Today's consumption",{exact:true})).toBeVisible();
+ await page.screenshot({path:'test-results/consumer-desktop.png',fullPage:true});
+ await page.getByRole('button',{name:'My Usage',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Consumption explorer'})).toBeVisible();
+ await page.getByRole('button',{name:'Week',exact:true}).click();
+ await expect(page.getByText('5 days in selected range')).toBeVisible();
+ await page.getByRole('button',{name:'Bills & Forecast',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Billing statements'})).toBeVisible();
+ await page.getByRole('button',{name:'Alerts & Recommendations',exact:false}).first().click();
+ const acknowledge=page.getByRole('button',{name:'Acknowledge',exact:true});
+ if(await acknowledge.count()){await acknowledge.first().click();await expect(page.getByRole('button',{name:'Mark resolved'}).first()).toBeVisible()}
+ await page.getByRole('button',{name:'Bijili assistant',exact:true}).click();
+ await page.getByRole('button',{name:'Show my latest bill',exact:true}).click();
+ await expect(page.getByText(/Your latest available bill is/)).toBeVisible();
+ await page.getByRole('button',{name:'Log a ticket',exact:true}).click();
+ await page.getByLabel('Description',{exact:true}).fill('Please help me understand my evening energy use.');
+ await page.getByRole('button',{name:'Submit ticket'}).click();
+ await expect(page.getByText(/created successfully/)).toBeVisible();
+ await page.getByRole('button',{name:'Sign out',exact:true}).click();
+ await page.getByRole('button',{name:'Operator',exact:true}).click();
+ await page.getByRole('button',{name:'Explore operator demo'}).click();
+ await expect(page.getByRole('heading',{name:'A clearer view of your network.'})).toBeVisible();
+ await page.screenshot({path:'test-results/operator-desktop.png',fullPage:true});
+ await page.getByRole('button',{name:'Priority Queue',exact:true}).click();
+ await page.getByLabel('Risk filter',{exact:true}).selectOption('High');
+ await expect(page.getByRole('button',{name:'Review account'})).toHaveCount(3);
+ await page.getByRole('button',{name:'Review account'}).first().click();
+ await expect(page.getByRole('heading',{name:'Consumption explorer'})).toBeVisible();
+ await page.getByRole('button',{name:'Demand & Grid Insights',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Demand-response opportunities'})).toBeVisible();
+});
+test('mobile navigation and login validation',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/');
+ await page.screenshot({path:'test-results/login-mobile.png',fullPage:true});
+ await page.getByRole('button',{name:'Explore consumer demo'}).click();
+ await expect(page.getByRole('heading',{name:'Hello, Aarav'})).toBeVisible();
+ await page.screenshot({path:'test-results/consumer-mobile.png',fullPage:true});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ await page.getByRole('button',{name:'Open navigation'}).click();
+ await page.getByRole('button',{name:'My Usage',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Consumption explorer'})).toBeVisible();
+});

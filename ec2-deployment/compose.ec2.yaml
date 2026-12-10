@@ -1,0 +1,71 @@
+name: urjachitra
+services:
+  app:
+    image: ${URJACHITRA_IMAGE:-urjachitra:2026-12-10}
+    platform: linux/amd64
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env.ec2
+    environment:
+      DATA_MODE: databricks
+      COOKIE_SECURE: "true"
+      APP_DATABASE: /data/urjachitra.sqlite3
+      TICKET_DIRECTORY: /data/ticket
+      BILLING_DETAILS_DIRECTORY: /data/customer_details
+      FORWARDED_ALLOW_IPS: "172.30.0.3"
+    volumes:
+      - app_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 45s
+    networks:
+      application:
+        ipv4_address: 172.30.0.2
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  proxy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env.ec2}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env.ec2}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      application:
+        ipv4_address: 172.30.0.3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  application:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  app_data:
+    name: ${APP_DATA_VOLUME:-urjachitra_app_data}
+  caddy_data:
+    name: urjachitra_caddy_data
+  caddy_config:
+    name: urjachitra_caddy_config

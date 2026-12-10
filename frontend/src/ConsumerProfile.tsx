@@ -1,0 +1,25 @@
+import {useEffect,useRef,useState} from 'react';
+import {Pencil,UserRound,X} from 'lucide-react';
+import './consumer-profile.css';
+type Row=Record<string,any>;
+export function ConsumerProfileDialog({api,profile,onSaved,onClose}:{api:(path:string,method?:string,body?:unknown)=>Promise<any>;profile?:Row;onSaved:(user:any)=>void;onClose:()=>void}){
+ const dialog=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{const element=dialog.current;const trigger=document.querySelector<HTMLButtonElement>('.profile-avatar');element?.showModal();return()=>{element?.close();trigger?.focus()}},[]);
+ return <dialog ref={dialog} className="ticket-dialog profile-dialog" aria-label="My profile" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget){const box=e.currentTarget.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)onClose()}}}>
+ <div className="profile-dialog-close"><button className="icon-button" aria-label="Close my profile" autoFocus onClick={onClose}><X size={21}/></button></div>
+ <ConsumerProfile api={api} profile={profile} onSaved={onSaved}/>
+ </dialog>
+}
+export function ConsumerProfile({api,profile,onSaved}:{api:(path:string,method?:string,body?:unknown)=>Promise<any>;profile?:Row;onSaved:(user:any)=>void}){
+ const [details,setDetails]=useState<Row|null>(null),[draft,setDraft]=useState<Row>({}),[editing,setEditing]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
+ async function load(){setError('');try{const r=await api('/consumer/details');setDetails(r)}catch(e){setError((e as Error).message)}}
+ useEffect(()=>{load();window.addEventListener('consumer-billing-saved',load);return()=>window.removeEventListener('consumer-billing-saved',load)},[]);
+ async function edit(){setMessage('');setError('');setBusy(true);try{const r=await api('/consumer/details');setDetails(r);setDraft(r);setEditing(true)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ async function save(e:React.FormEvent){e.preventDefault();setBusy(true);setError('');try{const r=await api('/consumer/details','PUT',{name:draft.name,email:draft.email,phone:draft.phone,address:draft.address});setDetails(r);setEditing(false);setMessage('Your profile has been saved.');onSaved(r);window.dispatchEvent(new Event('consumer-profile-saved'))}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ return <section className="panel consumer-profile" aria-label="My profile"><div className="panel-heading"><div><h2><UserRound size={21}/> My profile</h2><p>Your contact details and linked electricity account</p></div>{details&&!editing&&<button className="secondary" disabled={busy} onClick={edit}><Pencil size={15}/>Edit profile</button>}</div>
+ {error&&<p className="error" role="alert">{error}{!details&&<button className="text-button" onClick={load}>Try again</button>}</p>}{message&&<p role="status">{message}</p>}
+ {!details&&!error&&<p role="status">Loading your profile...</p>}
+ {details&&(editing?<form className="consumer-profile-form" onSubmit={save}><label>Full name<input required minLength={2} maxLength={100} autoComplete="name" value={draft.name} disabled={busy} onChange={e=>setDraft({...draft,name:e.target.value})}/></label><label>Email address<input type="email" required maxLength={254} autoComplete="email" value={draft.email} disabled={busy} onChange={e=>setDraft({...draft,email:e.target.value})}/></label><label>Telephone number<input type="tel" required pattern="\+?[0-9]{10,15}" autoComplete="tel" value={draft.phone} disabled={busy} onChange={e=>setDraft({...draft,phone:e.target.value})}/></label><label>Postal address<textarea maxLength={600} rows={3} autoComplete="street-address" placeholder="House / flat, street, city, state and PIN code" value={draft.address} disabled={busy} onChange={e=>setDraft({...draft,address:e.target.value})}/></label><p className="footnote">Use your updated email or telephone number for your next sign-in. Your name and address also appear on downloaded bills.</p><div className="profile-actions"><button className="primary" disabled={busy}>{busy?'Saving...':'Save profile'}</button><button type="button" className="secondary" disabled={busy} onClick={()=>{setEditing(false);setError('')}}>Cancel</button></div></form>:<dl className="consumer-profile-facts"><div><dt>Full name</dt><dd>{details.name}</dd></div><div><dt>Email address</dt><dd>{details.email}</dd></div><div><dt>Telephone number</dt><dd>{details.phone||'Not provided'}</dd></div><div><dt>Postal address</dt><dd className="profile-address">{details.address||'Not provided — add your address using Edit profile'}</dd></div></dl>)}
+ <div className="profile-account"><span><b>Meter:</b> {details?.meter||'Not linked'}</span><span><b>Account:</b> {profile?.contract_account_code||'Not available'}</span>{profile?.feeder_name&&<span><b>Feeder:</b> {profile.feeder_name}</span>}<small>Utility-linked account details are read-only.</small></div>
+ </section>
+}

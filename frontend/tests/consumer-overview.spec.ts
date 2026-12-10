@@ -1,0 +1,55 @@
+import {test,expect} from '@playwright/test';
+test.use({baseURL:'http://127.0.0.1:8001'});
+
+test('clean overview, readable metrics, and draggable Bijili assistant',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Explore consumer demo'}).click();
+ const overview=page.locator('.consumer-overview');
+ await expect(overview).toBeVisible();
+ await expect(page.locator('.context-bar')).toHaveCount(0);
+ await expect(page.getByText('Energy insight',{exact:true})).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'A little attention goes a long way'})).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'Expert energy guidance'})).toBeVisible();
+ await expect(overview.getByRole('button',{name:'Chat with Bijili',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:/talk energy/i})).toHaveCount(0);
+ await expect(overview.locator('.metric')).toHaveCount(4);
+ for(const card of await overview.locator('.metric').all()){
+   await expect(card).toHaveCSS('text-align','center');
+   expect(await card.locator('.metric-top').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+ }
+ expect(await page.getByRole('heading',{name:'Your daily energy rhythm'}).evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(21);
+ const launcher=page.locator('.bijili-launcher');
+ await expect(launcher).toBeVisible();
+ const start=(await launcher.boundingBox())!;
+ await page.mouse.move(start.x+start.width-30,start.y+30);
+ await page.mouse.down();
+ await page.mouse.move(start.x+start.width-190,start.y-130,{steps:8});
+ await page.mouse.up();
+ const moved=(await launcher.boundingBox())!;
+ expect(moved.x).toBeLessThan(start.x-100);
+ expect(moved.y).toBeLessThan(start.y-100);
+ await expect(overview).toBeVisible();
+ await launcher.focus();
+ await page.keyboard.press('ArrowLeft');
+ expect((await launcher.boundingBox())!.x).toBeLessThan(moved.x);
+ await page.screenshot({path:'test-results/consumer-overview-bijili.png',fullPage:true});
+ await page.keyboard.press('Enter');
+ await expect(page.getByRole('heading',{name:'Chat with Bijili',exact:true})).toBeVisible();
+ await expect(launcher).toHaveCount(0);
+ await page.getByRole('button',{name:'Overview',exact:true}).click();
+ await page.getByLabel('Color theme',{exact:true}).selectOption('dark');
+ await expect(overview).toBeVisible();
+ await page.screenshot({path:'test-results/consumer-overview-bijili-dark.png',fullPage:true});
+ await launcher.focus();
+ await page.keyboard.press('ArrowUp');
+ await page.setViewportSize({width:390,height:844});
+ await expect.poll(()=>page.locator('.sidebar').evaluate(el=>el.getBoundingClientRect().right)).toBeLessThanOrEqual(0);
+ const box=(await launcher.boundingBox())!;
+ expect(box.x).toBeGreaterThanOrEqual(0);
+ expect(box.x+box.width).toBeLessThanOrEqual(390);
+ expect(box.y+box.height).toBeLessThanOrEqual(844);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.screenshot({path:'test-results/consumer-overview-bijili-mobile.png',fullPage:true});
+ await launcher.click();
+ await expect(page.getByRole('heading',{name:'Chat with Bijili',exact:true})).toBeVisible();
+});

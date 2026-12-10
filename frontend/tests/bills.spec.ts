@@ -1,0 +1,35 @@
+import {test,expect} from '@playwright/test';
+const env=(globalThis as any).process.env;
+test('monthly live bill can be downloaded with saved customer details',async({page})=>{
+ test.skip(!env.LIVE_CONSUMER_EMAIL,'Run through backend.live_e2e');
+ test.setTimeout(240000);page.setDefaultTimeout(120000);
+ await page.goto('/');
+ await page.getByLabel('Email or telephone').fill(env.LIVE_CONSUMER_EMAIL);
+ await page.getByLabel('Password',{exact:true}).fill(env.LIVE_CONSUMER_PASSWORD);
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.getByRole('button',{name:'Bills & Forecast',exact:true}).click();
+ await expect(page.getByLabel('Customer name',{exact:true})).toHaveValue('Validation Consumer',{timeout:180000});
+ await page.getByLabel('Postal address').fill('Validation address only, 42 Test Street, Test City 123456');
+
+ await page.getByRole('button',{name:'Save billing details',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'Billing details saved'})).toContainText('Billing details saved');
+ await page.getByRole('button',{name:/View bill details for/}).first().click();
+ const modal=page.getByRole('dialog',{name:'Bill details',exact:true});
+ await expect(modal).toBeVisible();
+ await expect(modal.getByRole('button',{name:'Download PDF'})).toHaveCount(0);
+ await expect(modal).toContainText('Downloads are not available for the latest billing month.');
+ await modal.getByRole('button',{name:'Close bill details'}).click();
+ await page.getByRole('button',{name:/View bill details for/}).nth(1).click();
+ await expect(modal).toContainText('Validation address only');
+ const downloadPromise=page.waitForEvent('download');
+ await modal.getByRole('button',{name:'Download PDF'}).click();
+ const download=await downloadPromise;
+ expect(download.suggestedFilename()).toMatch(/^UrjaChitra-bill-\d{6}\.pdf$/);
+ expect(await download.failure()).toBeNull();
+ const stream=await download.createReadStream();const chunks=[];
+ for await(const chunk of stream!)chunks.push(chunk);
+ expect(chunks[0].toString().startsWith('%PDF')).toBeTruthy();
+ await page.reload();
+ await page.getByRole('button',{name:'Bills & Forecast',exact:true}).click();
+ await expect(page.getByLabel('Postal address')).toHaveValue('Validation address only, 42 Test Street, Test City 123456',{timeout:180000});
+});

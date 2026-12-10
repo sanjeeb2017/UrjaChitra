@@ -1,0 +1,24 @@
+# Allow only build inputs. Never send local credentials or customer state to Docker.
+**
+!ec2-deployment/
+!ec2-deployment/Dockerfile
+!ec2-deployment/requirements-prod.txt
+!backend/
+!backend/app/
+!backend/app/**
+!backend/provision.py
+!backend/check_databricks.py
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
+**/__pycache__/**
+**/*.pyc
+**/.env*
+**/*.sqlite3*

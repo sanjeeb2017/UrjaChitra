@@ -1,0 +1,9 @@
+.brand-logo{display:block;overflow:visible;flex-shrink:0}
+.brand-signal-pulse{opacity:.06;animation:brand-signal-pulse 6s ease-in-out infinite}
+.brand-signal-sweep{opacity:0;animation:brand-signal-sweep 6s ease-in-out infinite;transform:translateX(0)}
+@keyframes brand-signal-pulse{0%,62%,100%{opacity:.06}28%{opacity:.42}42%{opacity:.13}}
+@keyframes brand-signal-sweep{0%,8%{transform:translateX(0);opacity:0}15%{opacity:.85}52%{transform:translateX(390px);opacity:.85}60%,100%{transform:translateX(390px);opacity:0}}
+[data-energy-motion="paused"] .brand-logo *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.brand-logo *{animation:none!important}.brand-signal-pulse,.brand-signal-sweep{opacity:0}}
+
+.footer-brand-mark{width:23px;height:23px;vertical-align:middle}.dashboard-footer>span:first-child{display:flex;align-items:center;gap:7px}

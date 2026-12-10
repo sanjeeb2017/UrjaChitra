@@ -1,0 +1,46 @@
+.energy-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;isolation:isolate}
+.energy-haze{position:absolute;width:470px;height:470px;border-radius:50%;opacity:.26;will-change:transform;background:radial-gradient(circle,#41c49b60,transparent 68%);animation:energy-breathe 24s ease-in-out infinite alternate}
+.energy-haze-teal{left:-180px;bottom:-80px}.energy-haze-gold{right:-210px;top:-200px;background:radial-gradient(circle,#efb85350,transparent 68%);animation-delay:-12s;animation-duration:30s}
+.energy-flow-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.energy-flow-track{fill:none;stroke:#9cccb5;stroke-width:1;opacity:.09}
+.energy-flow-pulse{fill:none;stroke:url(#login-energy-stream);stroke-width:2;stroke-linecap:round;stroke-dasharray:9 91;opacity:.38;animation:energy-flow 22s linear infinite}
+.energy-flow-pulse-1{animation-duration:29s;animation-delay:-12s;opacity:.24}.energy-flow-pulse-2{animation-duration:25s;animation-delay:-8s;opacity:.25}
+.energy-network{stroke:#b4d8bf;stroke-width:1;fill:none;opacity:.1}.energy-network circle{fill:#b4d8bf;stroke:none}
+.energy-mote{position:absolute;width:4px;height:4px;border-radius:50%;background:#79d8b5;opacity:.25;box-shadow:0 0 12px #79d8b545;animation:energy-drift 17s ease-in-out infinite;animation-delay:var(--drift-delay)}
+.energy-mote-gold{width:3px;height:3px;background:#edbf70;box-shadow:0 0 12px #edbf7045}
+.energy-motion-toggle{position:absolute;bottom:24px;right:24px;z-index:2;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #a1c7bb35;border-radius:50%;background:#12334388;color:#b2d0c4}
+.energy-motion-toggle:hover{background:#294f57;color:#fff}.energy-motion-toggle:focus-visible{outline:2px solid #edbf70;outline-offset:3px}
+.energy-motion-paused *{animation-play-state:paused!important}
+.login-story .story-footer{position:relative;z-index:1;padding-right:30px}
+@keyframes energy-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes energy-breathe{from{transform:translate(-12px,8px) scale(.92)}to{transform:translate(45px,-30px) scale(1.12)}}
+@keyframes energy-drift{0%,100%{transform:translate(0,0);opacity:.12}50%{transform:translate(12px,-24px);opacity:.45}}
+@media(prefers-reduced-motion:reduce){.energy-backdrop *{animation:none!important;will-change:auto}.energy-motion-toggle{display:none}}
+
+/* Ambient energy for consumer pages. Cards stay opaque for readable charts. */
+.consumer-workspace{position:relative;isolation:isolate}
+.energy-backdrop-consumer{position:fixed;inset:0;z-index:-1;background:linear-gradient(145deg,#eff7f4 0%,#f7f9fc 45%,#faf7ef 100%)}
+.energy-backdrop-consumer .energy-haze{width:min(720px,85vw);height:min(720px,85vw);opacity:.65}
+.energy-backdrop-consumer .energy-haze-teal{left:12%;bottom:-240px;background:radial-gradient(circle,#69cbb43d,transparent 68%)}
+.energy-backdrop-consumer .energy-haze-gold{top:-230px;right:-130px;background:radial-gradient(circle,#efc06342,transparent 68%)}
+.energy-haze-blue{left:25%;top:10%;background:radial-gradient(circle,#8cbce82e,transparent 68%);animation-duration:32s;animation-delay:-18s}
+.energy-backdrop-consumer .energy-flow-track{stroke:#368c7a;opacity:.1}
+.energy-backdrop-consumer .energy-flow-pulse{stroke:#328f7f;opacity:.22;stroke-width:1.4}
+.energy-backdrop-consumer .energy-network{stroke:#548f7d;opacity:.13}.energy-backdrop-consumer .energy-network circle{fill:#548f7d}
+.energy-backdrop-consumer .energy-mote{background:#279b83;box-shadow:0 0 10px #279b8325}
+.energy-backdrop-consumer .energy-mote-gold{background:#bf913d}
+.energy-motion-toggle-consumer{position:static;flex-shrink:0;width:30px;height:30px;border-color:var(--line);background:var(--surface);color:var(--text-secondary)}
+.energy-motion-toggle-consumer:hover{background:var(--surface-raised);color:var(--text)}
+.consumer-workspace .page-heading{padding:22px 24px;border:1px solid #dcebe3;border-radius:18px;background:linear-gradient(115deg,#f3faf4e8,#fffaf0d9);box-shadow:0 5px 18px #234c3810;position:relative;overflow:hidden}
+.consumer-workspace .page-heading h1{letter-spacing:-.8px}
+[data-theme="dark"] .energy-backdrop-consumer{background:linear-gradient(145deg,#10232b,#111d29 50%,#202922)}
+[data-theme="dark"] .energy-backdrop-consumer .energy-haze{opacity:.32}
+[data-theme="dark"] .energy-backdrop-consumer .energy-flow-track{stroke:#89c9ac;opacity:.1}
+[data-theme="dark"] .energy-backdrop-consumer .energy-flow-pulse{stroke:#79c8ac;opacity:.22}
+[data-theme="dark"] .energy-backdrop-consumer .energy-network{stroke:#9ac5af;opacity:.12}
+[data-theme="dark"] .energy-backdrop-consumer .energy-network circle{fill:#9ac5af}
+[data-theme="dark"] .energy-backdrop-consumer .energy-mote{background:#92dcc0}
+[data-theme="dark"] .consumer-workspace .page-heading{background:linear-gradient(115deg,#1b352fde,#24302fdf);border-color:#365047;box-shadow:0 5px 20px #00000016}
+@media(max-width:680px){.consumer-workspace .page-heading{padding:17px 16px;border-radius:14px}.consumer-workspace .topbar-actions{gap:8px}.energy-motion-toggle-consumer{width:28px;height:28px}.energy-backdrop-consumer .energy-haze-blue,.energy-backdrop-consumer .energy-network{display:none}.energy-backdrop-consumer .energy-flow-pulse{opacity:.14}}
+
+@media(max-width:680px){.consumer-workspace .topbar .profile-avatar{display:flex}.consumer-workspace .breadcrumb{min-width:0}.consumer-workspace .breadcrumb strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.consumer-workspace .topbar-actions{flex-shrink:0}}

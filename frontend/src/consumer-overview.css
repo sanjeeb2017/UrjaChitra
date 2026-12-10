@@ -1,0 +1,57 @@
+.consumer-overview .metrics{gap:18px;margin-top:4px;margin-bottom:26px}
+.consumer-overview .metric{padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:218px}
+.consumer-overview .metric-top{flex-direction:column-reverse;gap:14px;justify-content:center;font-family:Manrope,sans-serif;font-size:17px;font-weight:700;line-height:1.45;color:var(--text);width:100%}
+.consumer-overview .metric-top>span{min-height:50px;display:flex;align-items:center;justify-content:center;max-width:210px}
+.consumer-overview .metric-icon{width:42px;height:42px;border-radius:13px}
+.consumer-overview .metric-icon svg{width:22px;height:22px}
+.consumer-overview .metric-value{font-size:clamp(30px,2.8vw,42px);line-height:1.25;margin:14px 0;letter-spacing:-1.3px}
+.consumer-overview .metric-value small{font-size:13px}
+.consumer-overview .metric-bottom{justify-content:center;font-size:11px;line-height:1.6;margin-top:auto;gap:5px}
+.consumer-overview .overview-grid>.panel:first-child .panel-heading h2{font-size:23px;line-height:1.4;letter-spacing:-.6px}
+.consumer-overview .overview-grid>.panel:first-child .panel-heading p{font-size:11px}
+.consumer-overview .bottom-grid{grid-template-columns:1fr 1fr;gap:22px}
+.consumer-overview .assistant-teaser{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:25px}
+.consumer-overview .assistant-teaser .panel-heading{margin-bottom:16px}
+.consumer-overview .assistant-teaser .panel-heading h2{font-size:21px;line-height:1.4}
+.consumer-overview .assistant-teaser .assistant-orb{display:flex;align-items:center;justify-content:center;margin:0 0 15px}
+.consumer-overview .assistant-teaser h3{display:block;font-size:16px;line-height:1.5}
+.consumer-overview .assistant-teaser>p{font-size:13px;line-height:1.7;margin:10px 0 22px;max-width:370px}
+.consumer-overview .assistant-teaser .secondary{font-size:13px;padding:12px 18px;max-width:260px;margin-top:auto}
+.consumer-overview .green-card{padding:25px}
+.consumer-overview .green-card h2{font-size:25px}
+.consumer-overview .green-card>p{font-size:12px;max-width:80%}
+.consumer-overview .green-card button{font-size:12px}
+.consumer-overview .green-card .eyebrow{font-size:10px}
+.consumer-overview .savings>span{font-size:11px}
+.consumer-overview .savings strong{font-size:28px}
+/* One compact card: artwork and label share a single surface. */
+.bijili-launcher{position:fixed;right:24px;bottom:24px;z-index:24;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 11px;background:linear-gradient(125deg,#f1f8ef,#fffdf7);border:1px solid #d4e2d3;border-radius:15px;box-shadow:0 6px 22px #173c301c,inset 0 1px 0 #fff;touch-action:none;user-select:none;cursor:grab;color:var(--text);transition:box-shadow .18s,border-color .18s}
+.bijili-launcher:hover{border-color:#a8c3a1;box-shadow:0 8px 26px #173c3029,inset 0 1px 0 #fff}
+.bijili-launcher:focus-visible{outline:3px solid var(--teal,#198876);outline-offset:4px}
+.bijili-launcher:active:not(:disabled){transform:none}
+.bijili-launcher.is-dragging{cursor:grabbing}
+.bijili-caption{background:transparent;border:0;box-shadow:none;padding:0;text-align:left}
+.bijili-caption strong{display:block;font-size:13px;font-weight:750;letter-spacing:-.15px;color:#24483b;line-height:1.4}
+.bijili-caption small{display:block;font-size:10px;color:#647a6c;margin-top:3px;line-height:1.4}
+.bijili-orb{order:-1;position:relative;width:40px;height:54px;flex-shrink:0;display:block;background:transparent;border:0;box-shadow:none}
+.bijili-orb img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px #173c3020)}
+[data-theme="dark"] .bijili-launcher{background:linear-gradient(125deg,#243b33,#1b2d30);border-color:#476051;box-shadow:0 6px 24px #0004,inset 0 1px 0 #ffffff09}
+[data-theme="dark"] .bijili-launcher:hover{border-color:#7f9e76;box-shadow:0 8px 28px #0005}
+[data-theme="dark"] .bijili-caption strong{color:#e7efdf}
+[data-theme="dark"] .bijili-caption small{color:#acbfae}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1200px){.consumer-overview .metric-top{font-size:16px}.consumer-overview .metric{padding:22px 12px}.consumer-overview .metric-bottom{font-size:10px}.consumer-overview .overview-grid>.panel:first-child .panel-heading h2{font-size:21px}}
+@media(max-width:680px){.consumer-overview .metrics{gap:12px}.consumer-overview .metric{padding:19px 10px;min-height:222px}.consumer-overview .metric-top{font-size:15px;gap:11px}.consumer-overview .metric-top>span{min-height:44px}.consumer-overview .metric-value{font-size:29px;letter-spacing:-1px}.consumer-overview .metric-value small{font-size:10px;margin-left:4px}.consumer-overview .metric-bottom{font-size:10px}.consumer-overview .overview-grid>.panel:first-child .panel-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}.consumer-overview .overview-grid>.panel:first-child .panel-heading h2{font-size:22px}.consumer-overview .bottom-grid{grid-template-columns:1fr;gap:18px}.consumer-overview .assistant-teaser{padding:22px}.consumer-overview .assistant-teaser .assistant-orb{display:flex}.bijili-launcher{right:16px;bottom:18px;gap:9px;padding:6px 13px 6px 10px;border-radius:13px}.bijili-orb{width:36px;height:48px}.bijili-caption{padding:0}.bijili-caption strong{font-size:12px}.bijili-caption small{font-size:9px}}
+@media(max-width:680px){.consumer-overview .green-card h2 br{display:initial}}
+
+/* Consistent Bijili artwork across navigation and the assistant. */
+.bijili-menu-icon,.bijili-page-icon,.bijili-panel-icon,.bijili-message-icon{object-fit:contain;flex-shrink:0;display:block}
+.bijili-menu-icon{width:22px;height:28px}
+.bijili-page-icon{width:30px;height:42px;margin-right:10px}
+.bijili-panel-icon{width:36px;height:48px}
+.bijili-message-icon{width:28px;height:38px;margin-top:2px}
+.bijili-teaser-art{display:flex;justify-content:center;margin-bottom:12px}
+.bijili-teaser-art img{width:48px;height:64px;object-fit:contain}
+@media(max-width:680px){.bijili-page-icon{width:25px;height:34px}.bijili-panel-icon{width:30px;height:40px}.bijili-message-icon{width:24px;height:33px}}
+
+.demo-questions-label{font-size:12px;font-weight:650;color:var(--text);margin:14px 0 8px}.demo-questions-label span{display:block;font-size:10px;font-weight:400;color:var(--text-secondary);margin-top:4px}.chat-message p{white-space:pre-line}

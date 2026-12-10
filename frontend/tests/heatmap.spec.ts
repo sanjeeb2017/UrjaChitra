@@ -1,0 +1,45 @@
+import {test,expect} from '@playwright/test';
+
+test('operator heat map drills through the requested hierarchy without mixing locations',async({page})=>{
+ const consumer=(meter:string,division:string,section:string|null,sub:string|null,feeder:string|null,days:number|null)=>({meter_code:meter,contract_account_code:meter,masked_account:'Account '+meter,division,section,sub_division:sub,feeder_name:feeder,anomaly_days_30d:days,avg_daily_kwh:days,bill_shock_risk:days!=null&&days>10?'High':'Low',expected_month_kwh:200});
+ const consumers=[consumer('A','East','Central','Zone 1','Shared',12),consumer('B','East','Central','Zone 2','Shared',3),consumer('C','West','Central','Zone 1','Shared',30),consumer('D','East',null,null,null,null),consumer('E','East','Central','Zone 1','Other',0)];
+ const ops={consumers,system:[],dr:[],tickets:[],counts:{consumers:5,anomalies:3,high_risk:2}};
+ await page.route('**/api/**',route=>{
+  const url=new URL(route.request().url());
+  const bodies:Record<string,any>={'/api/auth/me':{id:'preview',name:'Preview Operator',role:'operator'},'/api/health':{mode:'demo'},'/api/data/status':{latest_reading_date:'2026-12-10'},'/api/operator/overview':ops,'/api/tickets':[],'/api/operator/network-locations':[],'/api/operator/planned-outages':[],'/api/operator/outage-notices':{planned:[],recent:[],recent_available:true},'/api/operator/location-demand':{locations:[]}};
+  if(url.pathname==='/api/consumer/dashboard')return route.fulfill({json:{profile:{...consumers[0],display_name:'Preview consumer'},summary:{today_kwh:0,reading_date:'2026-12-10',readings:0},intervals:[],forecast:[],bills:[],alerts:[],recommendations:[],outages:[],events:[]}});
+  return route.fulfill({json:bodies[url.pathname]||{}});
+ });
+ await page.goto('/');
+ const heat=page.getByRole('region',{name:'Energy Utilization Division basis'});
+ await expect(heat).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Feeder attention map'})).toHaveCount(0);
+ await heat.getByLabel('Select division').selectOption(JSON.stringify('East'));
+ await expect(heat.getByRole('heading',{name:'Sections',exact:true})).toBeVisible();
+ await heat.getByRole('button',{name:'Explore section Central',exact:true}).click();
+ await expect(heat.getByRole('heading',{name:'Sub-divisions',exact:true})).toBeVisible();
+ await heat.getByRole('button',{name:'Explore sub-division Zone 1',exact:true}).click();
+ await expect(heat.getByRole('button',{name:'Explore feeder Shared',exact:true})).toContainText('1 consumers');
+ await expect(heat.getByRole('button',{name:'Explore feeder Other',exact:true})).toHaveClass(/heat-clear/);
+ await heat.getByRole('button',{name:'Explore feeder Shared',exact:true}).click();
+ await expect(heat).toContainText('Account A');
+ await expect(heat).not.toContainText('Account B');
+ await expect(heat).not.toContainText('Account C');
+ const requested=page.waitForRequest(r=>r.url().includes('/api/consumer/dashboard')&&new URL(r.url()).searchParams.get('meter')==='A');
+ await heat.getByRole('button',{name:'View consumer'}).click();
+ await requested;
+ await page.getByRole('button',{name:'Operations Overview',exact:true}).click();
+ await heat.getByLabel('Select division').selectOption('all');
+ await heat.getByRole('button',{name:'Explore division East',exact:true}).click();
+ await expect(heat.getByRole('button',{name:'Explore section Unassigned',exact:true})).toHaveClass(/heat-unknown/);
+ await heat.getByRole('button',{name:'Explore section Unassigned',exact:true}).click();
+ await expect(heat).toContainText('No data');
+ await heat.getByRole('button',{name:'Back',exact:true}).click();
+ await expect(heat.getByRole('heading',{name:'Sections',exact:true})).toBeVisible();
+ await page.getByLabel('Color theme').selectOption('dark');
+ await heat.screenshot({path:'test-results/network-heatmap-dark.png'});
+ await page.getByLabel('Color theme').selectOption('light');
+ await heat.screenshot({path:'test-results/network-heatmap-light.png'});
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});

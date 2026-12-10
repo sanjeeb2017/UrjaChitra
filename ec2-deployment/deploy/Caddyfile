@@ -1,0 +1,17 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy same-origin
+        -Server
+    }
+    reverse_proxy app:8000 {
+        # Preserve the public host so same-origin/CSRF checks see the correct URL.
+        header_up Host {host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
